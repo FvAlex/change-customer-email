@@ -14,6 +14,7 @@ ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}a{color:var(--acc)}figur
 <li>It works for portal-only customers. People with a full Atlassian account change their email themselves at id.atlassian.com.</li>
 <li>Your site must allow external customers in Jira Service Management. The setting is in Atlassian Administration, on the portal-only customers page. If it's off, the new accounts may not be created, or may not be able to sign in.</li>
 </ul>
+<p>The app only moves the requests you can open. If some projects are closed to you, ask an admin who can open them all to do the change.</p>
 <p>To open the page in Jira, go to Settings, then Marketplace apps (called Apps on some sites). In the left menu, click <strong>Change customer email</strong>.</p>
 <h2>One customer</h2>
 <ol>
@@ -25,31 +26,46 @@ ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}a{color:var(--acc)}figur
 </ol>
 <h2>A whole company</h2>
 <p>Use this when a company changed its name or domain. Pick the current domain, enter the new one and press <strong>Preview</strong>. jane@old.com becomes jane@new.com, and so on for every customer on that domain. In the preview you can search, filter and leave customers out before you start.</p>
+<p>Under the current domain, the page says who is not included: Atlassian accounts, closed accounts, and customers on a subdomain such as eu.old.com.</p>
 <figure><img src="preview.png" alt="Preview of a whole company: the list of customers with their current email, new email, name and status"><figcaption>The preview for a whole company, before anything changes.</figcaption></figure>
 <h2>Several customers</h2>
-<p>Paste two columns from a spreadsheet, one customer per line: current email, new email. A third column can hold the name. Up to 5,000 customers at a time.</p>
+<p>Paste two columns from a spreadsheet, one customer per line: current email, new email. A third column can hold the name. Other columns are ignored. Up to 5,000 customers at a time.</p>
+<p>If two customers have the same new email, they end up in one account and can't be separated again. The preview shows them as <strong>Joined</strong> and you have to tick a box to accept it.</p>
+<h2>What the preview tells you</h2>
+<ul>
+<li>How many requests the customers reported.</li>
+<li>Requests that will not move because you can't open them.</li>
+<li>Requests still waiting for an approval from one of these customers.</li>
+<li>Customers that can't be changed, with the reason.</li>
+</ul>
+<p>To have it checked by someone else first, press <strong>Copy this preview with its requests (CSV)</strong>. You get a text to paste into a spreadsheet, with one line per request.</p>
 <h2>If the new email already has an account</h2>
 <p>The preview tells you. Requests, organizations and service desks are moved to that account. It keeps its own name and its own requests.</p>
 <h2>While it runs</h2>
-<p>You can close the page. The change goes on in the background, and you can open the page again to see where it is. Expect about 50 customers per minute, less if they have many requests.</p>
+<p>You can close the page. The change goes on in the background, and you can open the page again to see where it is. Expect about 40 customers per minute, less if they have many requests.</p>
 <p><strong>Stop</strong> finishes the customers in progress, then stops. What is already moved stays moved. <strong>Continue</strong> takes the others.</p>
-<p>Only one change runs at a time on a site.</p>
+<p>Only one change runs at a time on a site. You can still read the earlier ones under <strong>Recent changes</strong>.</p>
 <h2>When it is finished</h2>
-<p>You get a list with the result for each customer, and the reason if something could not be moved. In that case the old account stays open and you can press <strong>Try again</strong>. You can also copy the list as text for a spreadsheet.</p>
-<p>Ask the customers to sign in to the portal with the new email. The app doesn't send them a message and doesn't set a password. They choose one the first time.</p>
+<p>You get a list with the result for each customer, and the reason if something could not be moved. In that case the old account stays open and you can press <strong>Try again</strong>. If a request could not be moved because you can't open it, someone who can open it has to press <strong>Try again</strong>. The list can be copied as text for a spreadsheet, with the requests that were not moved.</p>
+<p>The app doesn't write to your customers. Press <strong>Message for the customers</strong> to get a text and the addresses, ready to copy into your own email. The text asks them to sign in to the portal with the new email. A new account has no password yet: they choose one the first time. An account that already existed keeps its password.</p>
+<p>Jira may send its own notification to the new account for each request shared with that customer.</p>
 <p>The list and the emails are erased 20 hours after the start. The date, the counts and the result stay.</p>
 <h2>Closing the old accounts</h2>
 <p>A closed account can no longer sign in to the portal. For one customer, the box is ticked. For several, it's off: check first that everything is fine, then run the same change again with the box ticked to close the old accounts.</p>
+<p>An old account stays open if one of its requests could not be moved, or if it still has to approve something. Once the approval is done, run the change again to close it.</p>
 <p>To reopen a closed account, a site admin goes to Atlassian Administration, finds the customer on the portal-only customers page and chooses Grant access.</p>
 <h2>What does not move</h2>
 <ul>
 <li>Comments already written keep the old account as author.</li>
-<li>Approvals stay with the old account.</li>
+<li>Approvals stay with the old account, including the ones still waiting for an answer.</li>
+<li>Customer details recorded on the old account are not copied.</li>
+<li>Requests you can't open stay with the old account.</li>
 <li>Custom user fields are not changed.</li>
 <li>Request history is kept, so the old account still appears in it.</li>
 </ul>
+<p>The "Updated" date of each moved request changes, and that can start your automation rules.</p>
 <h2>Can I undo a change?</h2>
-<p>There is no undo button. If the old accounts are still open, you can run the change the other way round.</p>
+<p>There is no undo button. If the old accounts are still open and each customer got a new account, you can run the change the other way round. If the new email already had an account, or if customers were joined, their requests are now mixed with the others and that no longer works.</p>
 <h2>Support</h2>
 <p>Write to <a href="mailto:support.afievez@gmail.com">support.afievez@gmail.com</a>. Please don't send passwords or customer data.</p>
 </main></body></html>
