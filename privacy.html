@@ -13,13 +13,14 @@ ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}a{color:var(--acc)}figur
 <h2>In short</h2>
 <p>The app runs on Atlassian Forge, inside your Atlassian site. It has no server of its own, no analytics, no advertising and no cookies. We cannot see your customers or your requests.</p>
 <h2>What the app reads</h2>
-<p>To do its job, the app reads the email, name and account ID of the customer you enter, their service desks, their organizations and the requests they reported or take part in. It uses the permissions of the admin who is using it.</p>
+<p>To let you search, the page reads the list of customers of your site (name, email, account ID). For the customers you change, the app also reads their service desks, their organizations and the requests they reported or take part in. It uses the permissions of the admin using it. When a change runs in the background, it uses the permissions of the admin who started it.</p>
 <h2>What the app stores</h2>
 <p>Storage is Atlassian Forge storage, kept with your Atlassian site.</p>
 <ul>
-<li>While a change is in progress: both emails, both names, the account IDs, the names of the service desks and organizations, the keys of the requests to move and any error messages. This is deleted when the change is finished or dismissed. If a change or a preview is left unfinished, it is deleted automatically within 24 hours.</li>
-<li>In the list of recent changes, the app stores the two account IDs, the date, the counts, the names of the service desks and organizations, and up to ten request keys. It stores no name and no email. The page reads the emails from Jira when it shows the list. Within 24 hours, everything is removed from the line except the date, the counts and the result. The app keeps that part until it is uninstalled.</li>
+<li>For each change: the old and new email, the name and account IDs of each customer in it, the number of requests moved, any error message, and the account ID of the admin who started it. This lets the change run in the background and lets you read the result. It is erased about 20 hours after the start, and always within 24 hours.</li>
+<li>After that, only the date, the counts and the result stay in the list of recent changes, until the app is uninstalled.</li>
 </ul>
+<p>The list of customers used for the search is not stored.</p>
 <h2>Sharing</h2>
 <p>We do not sell or share this data, and we do not send it outside Atlassian. Atlassian hosts the app and its storage.</p>
 <h2>Logs</h2>

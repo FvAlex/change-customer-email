@@ -7,28 +7,40 @@ header img{width:44px;height:44px}header a{color:var(--soft);text-decoration:non
 h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:36px 0 12px;text-wrap:balance}h2{font-size:21px;margin:36px 0 8px}p{margin:0 0 12px}.meta{color:var(--soft);font-size:15px}
 ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}a{color:var(--acc)}figure{margin:20px 0}figure img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}figcaption{color:var(--soft);font-size:14px;margin-top:6px}
 @media(max-width:480px){h1{font-size:28px}header{flex-wrap:wrap}header nav{margin-left:0}}</style></head><body><main><header><img src="logo-144.png" alt=""><nav><a href="documentation.html" aria-current=page>Help</a><a href="privacy.html">Privacy</a></nav></header>
-<h1>How to change a customer email</h1>
+<h1>How to change customer emails</h1>
 <h2>Before you start</h2>
 <ul>
-<li>You need to be a Jira admin. To close the old account at the end, you also need site admin rights.</li>
-<li>The customer must be a portal-only customer. People with a full Atlassian account change their email themselves at id.atlassian.com.</li>
-<li>Your site must allow external customers to get help in Jira Service Management. The setting is in Atlassian Administration, on the portal-only customers page. If it is off, the new account may not be created, or may not be able to sign in.</li>
+<li>You need to be a Jira admin. Closing old accounts also takes site admin rights.</li>
+<li>It works for portal-only customers. People with a full Atlassian account change their email themselves at id.atlassian.com.</li>
+<li>Your site must allow external customers in Jira Service Management. The setting is in Atlassian Administration, on the portal-only customers page. If it's off, the new accounts may not be created, or may not be able to sign in.</li>
 </ul>
-<h2>Change an email</h2>
+<p>To open the page in Jira, go to Settings, then Marketplace apps (called Apps on some sites). In the left menu, click <strong>Change customer email</strong>.</p>
+<h2>One customer</h2>
 <ol>
-<li>In Jira, go to Settings, then Marketplace apps (called Apps on some sites). In the left menu, click Change customer email.</li>
-<li>Enter the current email and the new email.</li>
-<li>Leave the box ticked if you want the old account to lose portal access at the end.</li>
-<li>Press <strong>Preview the change</strong>. Nothing is modified yet.</li>
-<li>Check the list and the name of the new account. The name is copied from the old account and agents will see it, so correct it if needed.</li>
-<li>Press <strong>Start the change</strong> and keep the page open until it says Done.</li>
-<li>Ask the customer to sign in to the portal with the new email. The app does not set a password: they choose one the first time.</li>
+<li>Type a name or an email and pick the customer.</li>
+<li>Enter the new email.</li>
+<li>Leave the box ticked if you want the old account closed at the end.</li>
+<li>Press <strong>Preview</strong>. Nothing changes yet. Check what will move and the name of the new account, which is copied from the old one.</li>
+<li>Press <strong>Start the change</strong>.</li>
 </ol>
-<figure><img src="preview.png" alt="Preview: two service desks, one organization and seven requests will move"><figcaption>The preview, before anything is modified.</figcaption></figure>
-<h2>If it stops halfway</h2>
-<p>Open the page again. The change shows as not finished. Press <strong>Resume</strong> to continue, or Dismiss to leave things as they are. Dismiss does not undo what was already moved. After about 20 hours, an unfinished change is closed automatically. To move what is left, enter the same two emails again.</p>
-<h2>Recent changes</h2>
-<p>Each change stays in the list with its date, the number of requests and the result. The emails are shown for less than a day, then removed.</p>
+<h2>A whole company</h2>
+<p>Use this when a company changed its name or domain. Pick the current domain, enter the new one and press <strong>Preview</strong>. jane@old.com becomes jane@new.com, and so on for every customer on that domain. In the preview you can search, filter and leave customers out before you start.</p>
+<figure><img src="preview.png" alt="Preview of a whole company: the list of customers with their current email, new email, name and status"><figcaption>The preview for a whole company, before anything changes.</figcaption></figure>
+<h2>Several customers</h2>
+<p>Paste two columns from a spreadsheet, one customer per line: current email, new email. A third column can hold the name. Up to 5,000 customers at a time.</p>
+<h2>If the new email already has an account</h2>
+<p>The preview tells you. Requests, organizations and service desks are moved to that account. It keeps its own name and its own requests.</p>
+<h2>While it runs</h2>
+<p>You can close the page. The change goes on in the background, and you can open the page again to see where it is. Expect about 50 customers per minute, less if they have many requests.</p>
+<p><strong>Stop</strong> finishes the customers in progress, then stops. What is already moved stays moved. <strong>Continue</strong> takes the others.</p>
+<p>Only one change runs at a time on a site.</p>
+<h2>When it is finished</h2>
+<p>You get a list with the result for each customer, and the reason if something could not be moved. In that case the old account stays open and you can press <strong>Try again</strong>. You can also copy the list as text for a spreadsheet.</p>
+<p>Ask the customers to sign in to the portal with the new email. The app doesn't send them a message and doesn't set a password. They choose one the first time.</p>
+<p>The list and the emails are erased 20 hours after the start. The date, the counts and the result stay.</p>
+<h2>Closing the old accounts</h2>
+<p>A closed account can no longer sign in to the portal. For one customer, the box is ticked. For several, it's off: check first that everything is fine, then run the same change again with the box ticked to close the old accounts.</p>
+<p>To reopen a closed account, a site admin goes to Atlassian Administration, finds the customer on the portal-only customers page and chooses Grant access.</p>
 <h2>What does not move</h2>
 <ul>
 <li>Comments already written keep the old account as author.</li>
@@ -37,7 +49,7 @@ ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}a{color:var(--acc)}figur
 <li>Request history is kept, so the old account still appears in it.</li>
 </ul>
 <h2>Can I undo a change?</h2>
-<p>There is no undo button. If you kept the old account open, you can run the change the other way round.</p>
+<p>There is no undo button. If the old accounts are still open, you can run the change the other way round.</p>
 <h2>Support</h2>
-<p>Write to <a href="mailto:support.afievez@gmail.com">support.afievez@gmail.com</a>. Please do not send passwords or customer data.</p>
+<p>Write to <a href="mailto:support.afievez@gmail.com">support.afievez@gmail.com</a>. Please don't send passwords or customer data.</p>
 </main></body></html>
