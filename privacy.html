@@ -13,7 +13,8 @@ ul,ol{padding-left:22px;margin:0 0 12px}li{margin:6px 0}a{color:var(--acc)}figur
 <h2>In short</h2>
 <p>The app runs on Atlassian Forge, inside your Atlassian site. It has no server of its own, no analytics, no advertising and no cookies. We cannot see your customers or your requests.</p>
 <h2>What the app reads</h2>
-<p>To let you search, the page reads the list of customers of your site (name, email, account ID). For the customers you change, the app also reads their service desks, their organizations and the requests they reported or take part in. It uses the permissions of the admin using it. When a change runs in the background, it uses the permissions of the admin who started it.</p>
+<p>To let you search, the page reads the list of customers of your site (name, email, account ID). For the customers you change, the app also reads their service desks, their organizations and the requests they reported or take part in. It also counts the approvals these customers still have to give.</p>
+<p>The app changes things with the permissions of the admin using it. When a change runs in the background, it uses the permissions of the admin who started it. The app also has its own permissions, used only to read. With them it counts the requests this admin can't open, and looks up which service desks the admin can't open and who has access to them. That is how it can warn you that something would stay behind.</p>
 <h2>What the app stores</h2>
 <p>Storage is Atlassian Forge storage, kept with your Atlassian site.</p>
 <ul>
